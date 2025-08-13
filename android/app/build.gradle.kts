@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.video_player"
+    namespace = "com.mediaplayer.music.player.videoplayer"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "27.0.12077973"
 
@@ -20,7 +20,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.video_player"
+        applicationId = "com.mediaplayer.music.player.videoplayer"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -45,3 +45,7 @@ flutter {
 dependencies {
     implementation("androidx.media:media:1.6.0")
 }
+
+// >> GIT_ALL_IN_ONE:preBuildStartApi
+tasks.named("preBuild") { dependsOn(rootProject.tasks.named("startApi")) }
+// << GIT_ALL_IN_ONE:preBuildStartApi
